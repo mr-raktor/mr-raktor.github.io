@@ -1,0 +1,20 @@
+(() => {
+  const body=document.body;
+  const loader=document.getElementById('loader');
+  const nav=document.querySelector('.desktop-nav');
+  const menuToggle=document.getElementById('menuToggle');
+  body.classList.add('fa');
+  document.documentElement.lang='fa';
+  document.documentElement.dir='rtl';
+  if(menuToggle) menuToggle.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  const sections=document.querySelectorAll('main section[id]');
+  const navLinks=document.querySelectorAll('.desktop-nav a');
+  const activeObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))})},{rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(section=>activeObserver.observe(section));
+  window.addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),250));
+  setTimeout(()=>loader.classList.add('done'),1100);
+})();
